@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Palavra Mestre</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div class="game-container">
+        <header>
+            <div class="header-group left">
+                <button id="instructions-btn" class="header-btn">?</button>
+                <button id="help-btn" class="header-btn">!</button>
+            </div>
+            <h1>Palavra Mestre</h1>
+            <div class="header-group right">
+                <button id="difficulty-btn" class="header-btn">⚠️</button>
+                <button id="theme-btn" class="header-btn">☀️</button>
+            </div>
+        </header>
+
+        <div id="board-container">
+            <div id="game-board"></div>
+        </div>
+
+        <div id="keyboard-container"></div>
+    </div>
+    
+    <div id="toast-container"></div>
+
+    <div id="instructions-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-instructions-btn" class="close-button">&times;</button>
+            <h2>Como Jogar</h2>
+            <p class="instructions-text">Descubra a palavra certa em 6 tentativas. Depois de cada tentativa, as peças mostram o quão perto você está da solução.</p>
+            <div class="example">
+                <div class="example-row"><div class="example-tile correct">T</div><div class="example-tile">U</div><div class="example-tile">R</div><div class="example-tile">M</div><div class="example-tile">A</div></div>
+                <p class="instructions-text">A letra <span class="example-letter">T</span> faz parte da palavra e está na posição correta.</p>
+            </div>
+            <div class="example">
+                <div class="example-row"><div class="example-tile">V</div><div class="example-tile">I</div><div class="example-tile present">O</div><div class="example-tile">L</div><div class="example-tile">A</div></div>
+                <p class="instructions-text">A letra <span class="example-letter">O</span> faz parte da palavra mas em outra posição.</p>
+            </div>
+            <div class="example">
+                <div class="example-row"><div class="example-tile">P</div><div class="example-tile">U</div><div class="example-tile">L</div><div class="example-tile absent">G</div><div class="example-tile">A</div></div>
+                <p class="instructions-text">A letra <span class="example-letter">G</span> não faz parte da palavra.</p>
+            </div>
+            <p class="instructions-text final-note">Os acentos não são considerados nas dicas.</p>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-button">&times;</button>
+            <h2>Contato</h2>
+            <p>Para dúvidas ou sugestões, envie um e-mail para:</p>
+            <p class="email-text">palavramestrecontato@gmail.com</p>
+        </div>
+    </div>
+    
+    <div id="end-game-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="end-game-title">Você Venceu!</h2>
+            <p>A palavra era:</p>
+            <h3 id="end-game-word" class="end-game-word">SAGAZ</h3>
+            <div id="end-game-definition-container" class="definition-container">
+                <h4>Definição:</h4>
+                <p id="end-game-definition"></p>
+            </div>
+            <button id="new-game-button" class="sidenav-button">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="palavras.js"></script>
+    <script src="dicionario.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
